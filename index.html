@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRUCKWERK — Print-on-Demand, gedruckt in Deutschland</title>
+<style>
+  :root{
+    --paper:#F5F1E8;
+    --paper-dim:#EAE4D6;
+    --ink:#1A1A1E;
+    --ink-soft:#4A4A48;
+    --red:#D62828;
+    --red-dark:#A81E1E;
+    --gray:#8A8A82;
+    --line:#D8D2C2;
+    --cyan:#00AEEF;
+    --magenta:#EC008C;
+    --yellow:#FFE800;
+    --key:#1A1A1E;
+    --radius:2px;
+    --mono: ui-monospace, "SFMono-Regular", "IBM Plex Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --display: "Arial Black", "Helvetica Neue", var(--sans);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--red);
+    font-weight:700;
+  }
+  h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:-0.01em;line-height:.98;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;
+    padding:14px 26px;border-radius:var(--radius);border:2px solid var(--ink);cursor:pointer;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-primary{background:var(--red);border-color:var(--red);color:var(--paper);}
+  .btn-primary:hover{background:var(--red-dark);border-color:var(--red-dark);transform:translateY(-2px);}
+  .btn-outline{background:transparent;color:var(--ink);}
+  .btn-outline:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px);}
+
+  /* Color bar — signature motif, the CMYK inks used in every print run */
+  .colorbar{display:flex;height:6px;width:100%;}
+  .colorbar span{flex:1;}
+  .colorbar .c{background:var(--cyan);}
+  .colorbar .m{background:var(--magenta);}
+  .colorbar .y{background:var(--yellow);}
+  .colorbar .k{background:var(--key);}
+
+  /* Crop marks — corner registration ticks on cards */
+  .proof{position:relative;border:1px solid var(--ink);background:var(--paper);}
+  .proof::before,.proof::after,
+  .proof .tick-br,.proof .tick-bl{
+    content:"";position:absolute;width:14px;height:14px;pointer-events:none;
+  }
+  .proof::before{top:-1px;left:-1px;border-top:2px solid var(--ink);border-left:2px solid var(--ink);}
+  .proof::after{top:-1px;right:-1px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);}
+  .proof .tick-bl{bottom:-1px;left:-1px;border-bottom:2px solid var(--ink);border-left:2px solid var(--ink);}
+  .proof .tick-br{bottom:-1px;right:-1px;border-bottom:2px solid var(--ink);border-right:2px solid var(--ink);}
+
+  /* Announcement bar */
+  .announce{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;}
+  .announce .wrap{display:flex;align-items:center;justify-content:center;gap:28px;padding:9px 24px;flex-wrap:wrap;}
+  .announce .dot{color:var(--yellow);}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);}
+  .navrow{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;}
+  .logo{font-family:var(--display);font-size:22px;letter-spacing:-0.02em;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+  .logo .mark{width:10px;height:10px;background:var(--red);display:inline-block;}
+  nav ul{list-style:none;display:flex;gap:32px;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.03em;}
+  nav a{border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .15s;}
+  nav a:hover{border-color:var(--red);}
+  .navactions{display:flex;align-items:center;gap:16px;}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+  .burger span{width:22px;height:2px;background:var(--ink);}
+
+  /* Hero */
+  .hero{padding:72px 24px 88px;overflow:hidden;}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .hero h1{font-size:clamp(40px,5.4vw,68px);margin:14px 0 22px;}
+  .hero h1 em{font-style:normal;color:var(--red);}
+  .hero p{max-width:460px;color:var(--ink-soft);font-size:16.5px;margin-bottom:32px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-visual{position:relative;height:420px;}
+  .proof-card{position:absolute;width:280px;padding:18px;}
+  .proof-card .label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);display:flex;justify-content:space-between;margin-bottom:10px;}
+  .proof-card.a{top:0;left:6%;transform:rotate(-4deg);z-index:2;box-shadow:0 22px 40px -18px rgba(0,0,0,.35);}
+  .proof-card.b{bottom:0;right:0;transform:rotate(3deg);z-index:1;box-shadow:0 22px 40px -18px rgba(0,0,0,.28);background:var(--paper-dim);}
+
+  /* Trust bar */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-dim);}
+  .trust .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;padding:20px 24px;font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;}
+  .trust .item{display:flex;align-items:center;gap:8px;}
+  .trust .item .sw{width:8px;height:8px;background:var(--red);flex:none;}
+
+  /* Section headers */
+  .section{padding:88px 24px;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:24px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(28px,3.6vw,42px);}
+  .section-head p{color:var(--ink-soft);max-width:420px;font-size:15px;}
+
+  /* Product grid */
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  .pcard{padding:20px 16px 18px;text-align:left;}
+  .pcard .icon{height:96px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .pcard h3{font-size:15px;letter-spacing:0;margin-bottom:6px;}
+  .pcard .price{font-family:var(--mono);font-size:12px;color:var(--gray);}
+  .pcard .sku{font-family:var(--mono);font-size:10px;color:var(--gray);position:absolute;top:8px;right:12px;}
+
+  /* How it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .step{padding-top:20px;border-top:2px solid var(--ink);}
+  .step .num{font-family:var(--mono);font-size:13px;color:var(--red);font-weight:700;letter-spacing:.06em;}
+  .step h3{font-size:22px;margin:10px 0 10px;text-transform:none;}
+  .step p{color:var(--ink-soft);font-size:14.5px;max-width:320px;}
+
+  /* Featured products */
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .fcard{padding:0;overflow:hidden;}
+  .fcard .thumb{height:180px;background:var(--paper-dim);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);}
+  .fcard .body{padding:16px;}
+  .fcard h3{font-size:14.5px;letter-spacing:0;margin-bottom:6px;}
+  .fcard .row{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--gray);}
+  .fcard .row b{color:var(--ink);font-size:14px;}
+
+  /* Testimonial */
+  .quoteband{background:var(--ink);color:var(--paper);padding:80px 24px;}
+  .quoteband .wrap{max-width:760px;text-align:center;}
+  .quoteband .stars{color:var(--yellow);font-family:var(--mono);letter-spacing:.2em;margin-bottom:22px;}
+  .quoteband blockquote{font-family:var(--display);font-size:clamp(22px,3vw,32px);text-transform:none;line-height:1.35;}
+  .quoteband cite{display:block;font-family:var(--mono);font-size:12px;color:var(--gray);margin-top:22px;text-transform:uppercase;letter-spacing:.06em;font-style:normal;}
+
+  /* CTA banner */
+  .cta{padding:96px 24px;text-align:center;}
+  .cta h2{font-size:clamp(30px,4.6vw,52px);margin-bottom:24px;}
+  .cta p{color:var(--ink-soft);max-width:460px;margin:0 auto 32px;}
+
+  /* Footer */
+  footer{background:var(--paper-dim);border-top:1px solid var(--line);}
+  .foot-top{padding:64px 24px 40px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;}
+  .foot-grid h4{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gray);margin-bottom:14px;}
+  .foot-grid ul{list-style:none;}
+  .foot-grid li{margin-bottom:9px;font-size:14px;}
+  .foot-grid li a:hover{color:var(--red);}
+  .foot-brand p{color:var(--ink-soft);font-size:14px;max-width:280px;margin:14px 0 20px;}
+  .newsletter{display:flex;border:1.5px solid var(--ink);}
+  .newsletter input{flex:1;border:none;background:transparent;padding:12px 12px;font-family:var(--mono);font-size:13px;outline:none;color:var(--ink);}
+  .newsletter button{border:none;background:var(--ink);color:var(--paper);padding:0 18px;font-family:var(--mono);font-size:12px;text-transform:uppercase;cursor:pointer;letter-spacing:.04em;}
+  .newsletter button:hover{background:var(--red);}
+  .nl-msg{font-family:var(--mono);font-size:11px;color:var(--red);margin-top:8px;min-height:14px;}
+  .foot-bottom{border-top:1px solid var(--line);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .foot-bottom .legal{font-family:var(--mono);font-size:11px;color:var(--gray);display:flex;gap:18px;flex-wrap:wrap;}
+  .foot-bottom .legal a:hover{color:var(--red);}
+  .pay-icons{font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.06em;}
+
+  @media (max-width: 900px){
+    nav{display:none;}
+    .burger{display:flex;}
+    .hero .wrap{grid-template-columns:1fr;gap:48px;}
+    .hero-visual{height:340px;}
+    .grid5{grid-template-columns:repeat(2,1fr);}
+    .grid4{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:520px){
+    .grid5{grid-template-columns:1fr 1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    .proof-card{width:78%;}
+    .hero-visual{height:300px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .btn,.pcard,.fcard{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <div class="wrap">
+    <span>Gedruckt in Deutschland</span>
+    <span class="dot">•</span>
+    <span>Versand innerhalb von 24h</span>
+    <span class="dot">•</span>
+    <span>DSGVO-konform</span>
+    <span class="dot">•</span>
+    <span>Kein Mindestbestellwert</span>
+  </div>
+</div>
+
+<header>
+  <div class="navrow wrap">
+    <a href="#top" class="logo"><span class="mark"></span>Druckwerk</a>
+    <nav>
+      <ul>
+        <li><a href="#produkte">Produkte</a></li>
+        <li><a href="#ablauf">So funktioniert's</a></li>
+        <li><a href="#sortiment">Sortiment</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+    <div class="navactions">
+      <a href="#produkte" class="btn btn-primary" style="padding:10px 18px;">Shop öffnen</a>
+      <button class="burger" id="burgerBtn" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="colorbar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Print-on-Demand · Made in Germany</div>
+      <h1>Dein Design.<br>Unsere Presse.<br><em>Bereit in 24&nbsp;Std.</em></h1>
+      <p>Lade dein Motiv hoch, wir drucken es erst, wenn eine Bestellung eingeht — auf T-Shirts, Hoodies, Postern und mehr. Keine Lagerkosten, kein Mindestbestellwert, Versand direkt aus Deutschland.</p>
+      <div class="hero-actions">
+        <a href="#produkte" class="btn btn-primary">Design hochladen</a>
+        <a href="#sortiment" class="btn btn-outline">Produkte entdecken</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="proof-card proof a">
+        <div class="tick-br"></div><div class="tick-bl"></div>
+        <div class="label"><span>Proof — 01</span><span>100% Baumwolle</span></div>
+        <svg viewBox="0 0 200 200" width="100%" height="180">
+          <path d="M60 30 L80 30 L100 45 L120 30 L140 30 L160 55 L145 75 L140 70 L140 175 L60 175 L60 70 L55 75 L40 55 Z"
+            fill="none" stroke="#1A1A1E" stroke-width="3"/>
+          <circle cx="100" cy="110" r="26" fill="none" stroke="#D62828" stroke-width="3"/>
+          <line x1="82" y1="92" x2="118" y2="128" stroke="#D62828" stroke-width="3"/>
+          <line x1="118" y1="92" x2="82" y2="128" stroke="#D62828" stroke-width="3"/>
+        </svg>
+        <div class="colorbar" style="margin-top:10px;"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+      </div>
+      <div class="proof-card proof b">
+        <div class="tick-br"></div><div class="tick-bl"></div>
+        <div class="label"><span>Proof — 02</span><span>Keramik, 330ml</span></div>
+        <svg viewBox="0 0 200 160" width="100%" height="150">
+          <rect x="55" y="30" width="90" height="95" rx="6" fill="none" stroke="#1A1A1E" stroke-width="3"/>
+          <path d="M145 50 h20 a18 18 0 0 1 0 55 h-20" fill="none" stroke="#1A1A1E" stroke-width="3"/>
+          <rect x="70" y="55" width="60" height="40" fill="none" stroke="#D62828" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <div class="item"><span class="sw"></span>Gedruckt & versendet in Deutschland</div>
+    <div class="item"><span class="sw"></span>DSGVO-konformer Checkout</div>
+    <div class="item"><span class="sw"></span>Kein Mindestbestellwert</div>
+    <div class="item"><span class="sw"></span>Klarna · PayPal · SEPA-Lastschrift</div>
+  </div>
+</div>
+
+<section class="section" id="produkte">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Produkte</h2>
+      <p>Jedes Motiv wird erst gedruckt, wenn eine Bestellung eingeht — Fertigung on demand, direkt bei uns im Haus.</p>
+    </div>
+    <div class="grid5">
+      <div class="pcard proof" style="position:relative;">
+        <div class="sku">DW-TS</div>
+        <div class="icon">
+          <svg viewBox="0 0 100 100" width="70" height="70"><path d="M30 15 L40 15 L50 22 L60 15 L70 15 L80 27 L72 37 L70 34 L70 88 L30 88 L30 34 L28 37 L20 27 Z" fill="none" stroke="#1A1A1E" stroke-width="3"/></svg>
+        </div>
+        <h3>T-Shirts</h3>
+        <div class="price">ab €19,90</div>
+      </div>
+      <div class="pcard proof" style="position:relative;">
+        <div class="sku">DW-HD</div>
+        <div class="icon">
+          <svg viewBox="0 0 100 100" width="72" height="72"><path d="M28 12 L40 12 L50 20 L60 12 L72 12 L86 30 L76 42 L72 38 L72 90 L28 90 L28 38 L24 42 L14 30 Z" fill="none" stroke="#1A1A1E" stroke-width="3"/><path d="M40 12 q10 14 20 0" fill="none" stroke="#D62828" stroke-width="2.5"/></svg>
+        </div>
+        <h3>Hoodies</h3>
+        <div class="price">ab €34,90</div>
+      </div>
+      <div class="pcard proof" style="position:relative;">
+        <div class="sku">DW-TA</div>
+        <div class="icon">
+          <svg viewBox="0 0 100 100" width="70" height="70"><rect x="28" y="22" width="44" height="52" rx="4" fill="none" stroke="#1A1A1E" stroke-width="3"/><path d="M72 32 h14 a12 12 0 0 1 0 32 h-14" fill="none" stroke="#1A1A1E" stroke-width="3"/></svg>
+        </div>
+        <h3>Tassen</h3>
+        <div class="price">ab €14,90</div>
+      </div>
+      <div class="pcard proof" style="position:relative;">
+        <div class="sku">DW-PO</div>
+        <div class="icon">
+          <svg viewBox="0 0 100 100" width="60" height="72"><rect x="26" y="12" width="48" height="76" fill="none" stroke="#1A1A1E" stroke-width="3"/><line x1="34" y1="28" x2="66" y2="28" stroke="#D62828" stroke-width="2.5"/><line x1="34" y1="38" x2="60" y2="38" stroke="#8A8A82" stroke-width="2"/></svg>
+        </div>
+        <h3>Poster</h3>
+        <div class="price">ab €12,90</div>
+      </div>
+      <div class="pcard proof" style="position:relative;">
+        <div class="sku">DW-ST</div>
+        <div class="icon">
+          <svg viewBox="0 0 100 100" width="66" height="66"><circle cx="50" cy="50" r="34" fill="none" stroke="#1A1A1E" stroke-width="3" stroke-dasharray="4 3"/><circle cx="50" cy="50" r="14" fill="none" stroke="#D62828" stroke-width="2.5"/></svg>
+        </div>
+        <h3>Sticker</h3>
+        <div class="price">ab €3,90</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ablauf" style="background:var(--paper-dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>So funktioniert's</h2>
+      <p>Vom Motiv zum fertigen Produkt in drei Schritten — ohne Lager, ohne Vorabkosten.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01 — Upload</div>
+        <h3>Design hochladen</h3>
+        <p>Lade dein Motiv als PNG oder SVG hoch oder wähle ein Design aus unserer Bibliothek.</p>
+      </div>
+      <div class="step">
+        <div class="num">02 — Proof</div>
+        <h3>Vorschau prüfen</h3>
+        <p>Du erhältst sofort einen digitalen Proof zur Freigabe, inklusive Druckbereich und Farbwerten.</p>
+      </div>
+      <div class="step">
+        <div class="num">03 — Versand</div>
+        <h3>Drucken & versenden</h3>
+        <p>Nach Bestelleingang drucken wir dein Motiv und verschicken es innerhalb von 24 Stunden.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sortiment">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Beliebte Motive</h2>
+      <p>Eine Auswahl aktueller Designs aus unserem Shop.</p>
+    </div>
+    <div class="grid4">
+      <div class="fcard proof">
+        <div class="thumb"><svg viewBox="0 0 80 80" width="56" height="56"><rect x="15" y="15" width="50" height="50" fill="none" stroke="#D62828" stroke-width="3"/><line x1="15" y1="15" x2="65" y2="65" stroke="#1A1A1E" stroke-width="2"/></svg></div>
+        <div class="body">
+          <h3>Berlin Skyline — Tee</h3>
+          <div class="row"><span>T-Shirt</span><b>€21,90</b></div>
+        </div>
+      </div>
+      <div class="fcard proof">
+        <div class="thumb"><svg viewBox="0 0 80 80" width="56" height="56"><circle cx="40" cy="40" r="24" fill="none" stroke="#1A1A1E" stroke-width="3"/><circle cx="40" cy="40" r="10" fill="#D62828"/></svg></div>
+        <div class="body">
+          <h3>Minimal Kreis — Hoodie</h3>
+          <div class="row"><span>Hoodie</span><b>€36,90</b></div>
+        </div>
+      </div>
+      <div class="fcard proof">
+        <div class="thumb"><svg viewBox="0 0 80 80" width="56" height="56"><rect x="18" y="20" width="44" height="40" rx="4" fill="none" stroke="#1A1A1E" stroke-width="3"/><line x1="24" y1="34" x2="56" y2="34" stroke="#D62828" stroke-width="2.5"/></svg></div>
+        <div class="body">
+          <h3>Morgenroutine — Tasse</h3>
+          <div class="row"><span>Tasse</span><b>€15,90</b></div>
+        </div>
+      </div>
+      <div class="fcard proof">
+        <div class="thumb"><svg viewBox="0 0 80 80" width="50" height="60"><rect x="20" y="10" width="40" height="60" fill="none" stroke="#1A1A1E" stroke-width="3"/><line x1="26" y1="24" x2="54" y2="24" stroke="#D62828" stroke-width="2"/><line x1="26" y1="32" x2="48" y2="32" stroke="#8A8A82" stroke-width="1.5"/></svg></div>
+        <div class="body">
+          <h3>Retro Wave — Poster</h3>
+          <div class="row"><span>Poster A2</span><b>€16,90</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quoteband">
+  <div class="wrap">
+    <div class="stars">★ ★ ★ ★ ★</div>
+    <blockquote>„Bestellt, bezahlt, zwei Tage später im Briefkasten — mit exakt dem Motiv, das ich hochgeladen hatte."</blockquote>
+    <cite>— Miriam K., Stuttgart</cite>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Bereit für dein erstes Motiv?</h2>
+    <p>Lade dein Design hoch und sieh in Sekunden, wie es auf deinem Produkt aussieht.</p>
+    <a href="#produkte" class="btn btn-primary">Jetzt Design hochladen</a>
+  </div>
+</section>
+
+<footer id="kontakt">
+  <div class="foot-top wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo"><span class="mark"></span>Druckwerk</div>
+        <p>Print-on-Demand aus Deutschland. Wir drucken erst, wenn du bestellst — fair, lokal und ohne Lager.</p>
+        <form class="newsletter" id="nlForm">
+          <input type="email" placeholder="deine@email.de" required aria-label="E-Mail für Newsletter">
+          <button type="submit">Anmelden</button>
+        </form>
+        <div class="nl-msg" id="nlMsg"></div>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#produkte">T-Shirts</a></li>
+          <li><a href="#produkte">Hoodies</a></li>
+          <li><a href="#produkte">Tassen</a></li>
+          <li><a href="#produkte">Poster</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Unternehmen</h4>
+        <ul>
+          <li><a href="#ablauf">So funktioniert's</a></li>
+          <li><a href="#">Über uns</a></li>
+          <li><a href="#">Versand</a></li>
+          <li><a href="#">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutzerklärung</a></li>
+          <li><a href="#">Widerrufsrecht</a></li>
+          <li><a href="#">AGB</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="colorbar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+  <div class="foot-bottom wrap">
+    <div class="legal">
+      <span>© 2026 Druckwerk</span>
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+    </div>
+    <div class="pay-icons">Klarna · PayPal · SEPA · Visa · Mastercard</div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const burger = document.getElementById('burgerBtn');
+  const navEl = document.querySelector('nav');
+  burger.addEventListener('click', () => {
+    const isOpen = navEl.style.display === 'block';
+    navEl.style.display = isOpen ? 'none' : 'block';
+    navEl.style.position = 'absolute';
+    navEl.style.top = '64px';
+    navEl.style.left = '0';
+    navEl.style.right = '0';
+    navEl.style.background = 'var(--paper)';
+    navEl.style.borderBottom = '1px solid var(--line)';
+    navEl.style.padding = '16px 24px';
+    const ul = navEl.querySelector('ul');
+    if (ul) { ul.style.flexDirection = 'column'; ul.style.gap = '16px'; }
+  });
+
+  // Fake newsletter signup
+  document.getElementById('nlForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('nlMsg').textContent = 'Danke! Bitte bestätige die Anmeldung in deinem Postfach.';
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
