@@ -3,22 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DRUCKWERK — Print-on-Demand, gedruckt in Deutschland</title>
+<title>DRUCKWERK — Streetwear Drops, gedruckt in Deutschland</title>
 <style>
   :root{
-    --paper:#F5F1E8;
-    --paper-dim:#EAE4D6;
-    --ink:#1A1A1E;
-    --ink-soft:#4A4A48;
-    --red:#D62828;
-    --red-dark:#A81E1E;
-    --gray:#8A8A82;
-    --line:#D8D2C2;
-    --cyan:#00AEEF;
-    --magenta:#EC008C;
-    --yellow:#FFE800;
-    --key:#1A1A1E;
-    --radius:2px;
+    --bg:#0B0B0E;
+    --bg-2:#141418;
+    --card:#18181D;
+    --line:#2A2A31;
+    --ink:#F3F3EF;
+    --ink-dim:#9A9AA3;
+    --acid:#C6FF3D;
+    --acid-dark:#9FD62A;
+    --pink:#FF3DAE;
+    --cyan:#3DE8FF;
     --mono: ui-monospace, "SFMono-Regular", "IBM Plex Mono", Menlo, Consolas, monospace;
     --sans: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --display: "Arial Black", "Helvetica Neue", var(--sans);
@@ -26,7 +23,7 @@
   *{box-sizing:border-box;margin:0;padding:0;}
   html{scroll-behavior:smooth;}
   body{
-    background:var(--paper);
+    background:var(--bg);
     color:var(--ink);
     font-family:var(--sans);
     line-height:1.5;
@@ -34,142 +31,139 @@
   }
   img,svg{display:block;max-width:100%;}
   a{color:inherit;text-decoration:none;}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--red);
-    font-weight:700;
-  }
-  h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:-0.01em;line-height:.98;}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;font-weight:700;
-    padding:14px 26px;border-radius:var(--radius);border:2px solid var(--ink);cursor:pointer;
-    transition:transform .15s ease, background .15s ease, color .15s ease;
-  }
-  .btn-primary{background:var(--red);border-color:var(--red);color:var(--paper);}
-  .btn-primary:hover{background:var(--red-dark);border-color:var(--red-dark);transform:translateY(-2px);}
-  .btn-outline{background:transparent;color:var(--ink);}
-  .btn-outline:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px);}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:var(--display);text-transform:uppercase;letter-spacing:-0.01em;line-height:.94;}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acid);font-weight:700;}
 
-  /* Color bar — signature motif, the CMYK inks used in every print run */
-  .colorbar{display:flex;height:6px;width:100%;}
-  .colorbar span{flex:1;}
-  .colorbar .c{background:var(--cyan);}
-  .colorbar .m{background:var(--magenta);}
-  .colorbar .y{background:var(--yellow);}
-  .colorbar .k{background:var(--key);}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;
+    padding:15px 28px;border-radius:2px;border:2px solid var(--acid);cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;}
+  .btn-primary{background:var(--acid);color:#0B0B0E;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 0 3px rgba(198,255,61,.18);}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn-outline:hover{border-color:var(--ink);transform:translateY(-2px);}
 
-  /* Crop marks — corner registration ticks on cards */
-  .proof{position:relative;border:1px solid var(--ink);background:var(--paper);}
-  .proof::before,.proof::after,
-  .proof .tick-br,.proof .tick-bl{
-    content:"";position:absolute;width:14px;height:14px;pointer-events:none;
-  }
-  .proof::before{top:-1px;left:-1px;border-top:2px solid var(--ink);border-left:2px solid var(--ink);}
-  .proof::after{top:-1px;right:-1px;border-top:2px solid var(--ink);border-right:2px solid var(--ink);}
-  .proof .tick-bl{bottom:-1px;left:-1px;border-bottom:2px solid var(--ink);border-left:2px solid var(--ink);}
-  .proof .tick-br{bottom:-1px;right:-1px;border-bottom:2px solid var(--ink);border-right:2px solid var(--ink);}
+  /* Barcode motif — signature element, tied to drop/SKU culture of streetwear releases */
+  .barcode{display:flex;align-items:flex-end;gap:2px;height:22px;}
+  .barcode span{width:2px;background:var(--ink-dim);}
+  .barcode span:nth-child(2n){background:var(--acid);}
+  .barcode span:nth-child(3n){height:70%;}
+  .barcode span:nth-child(5n){height:55%;}
 
-  /* Announcement bar */
-  .announce{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;}
-  .announce .wrap{display:flex;align-items:center;justify-content:center;gap:28px;padding:9px 24px;flex-wrap:wrap;}
-  .announce .dot{color:var(--yellow);}
+  .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 8px;border:1px solid currentColor;display:inline-block;}
+  .tag-acid{color:var(--acid);}
+  .tag-pink{color:var(--pink);}
 
-  /* Header */
-  header{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--line);}
+  /* Marquee announcement */
+  .marquee{background:var(--acid);color:#0B0B0E;overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--bg);}
+  .marquee-track{display:inline-flex;gap:40px;padding:9px 0;font-family:var(--mono);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;animation:scroll 22s linear infinite;}
+  .marquee-track span{white-space:nowrap;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(11,11,14,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
   .navrow{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;}
   .logo{font-family:var(--display);font-size:22px;letter-spacing:-0.02em;text-transform:uppercase;display:flex;align-items:center;gap:8px;}
-  .logo .mark{width:10px;height:10px;background:var(--red);display:inline-block;}
+  .logo .mark{width:10px;height:10px;background:var(--acid);display:inline-block;}
   nav ul{list-style:none;display:flex;gap:32px;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.03em;}
-  nav a{border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .15s;}
-  nav a:hover{border-color:var(--red);}
+  nav a{border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .15s, color .15s;}
+  nav a:hover{border-color:var(--acid);color:var(--acid);}
   .navactions{display:flex;align-items:center;gap:16px;}
   .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
   .burger span{width:22px;height:2px;background:var(--ink);}
 
   /* Hero */
-  .hero{padding:72px 24px 88px;overflow:hidden;}
-  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
-  .hero h1{font-size:clamp(40px,5.4vw,68px);margin:14px 0 22px;}
-  .hero h1 em{font-style:normal;color:var(--red);}
-  .hero p{max-width:460px;color:var(--ink-soft);font-size:16.5px;margin-bottom:32px;}
-  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
-  .hero-visual{position:relative;height:420px;}
-  .proof-card{position:absolute;width:280px;padding:18px;}
-  .proof-card .label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--gray);display:flex;justify-content:space-between;margin-bottom:10px;}
-  .proof-card.a{top:0;left:6%;transform:rotate(-4deg);z-index:2;box-shadow:0 22px 40px -18px rgba(0,0,0,.35);}
-  .proof-card.b{bottom:0;right:0;transform:rotate(3deg);z-index:1;box-shadow:0 22px 40px -18px rgba(0,0,0,.28);background:var(--paper-dim);}
+  .hero{padding:80px 24px 60px;position:relative;overflow:hidden;}
+  .hero::before{content:"";position:absolute;top:-200px;right:-160px;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle, rgba(198,255,61,.16), transparent 70%);pointer-events:none;}
+  .hero::after{content:"";position:absolute;bottom:-220px;left:-140px;width:480px;height:480px;border-radius:50%;
+    background:radial-gradient(circle, rgba(255,61,174,.12), transparent 70%);pointer-events:none;}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;}
+  .hero h1{font-size:clamp(42px,5.8vw,74px);margin:16px 0 22px;}
+  .hero h1 em{font-style:normal;color:var(--acid);}
+  .hero p{max-width:460px;color:var(--ink-dim);font-size:16.5px;margin-bottom:30px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px;}
 
-  /* Trust bar */
-  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-dim);}
-  .trust .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;padding:20px 24px;font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;}
+  /* Countdown — drop culture staple */
+  .drop{border:1px solid var(--line);background:var(--bg-2);padding:16px 20px;display:inline-flex;align-items:center;gap:18px;}
+  .drop .label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);}
+  .drop .clock{display:flex;gap:10px;font-family:var(--mono);font-size:20px;font-weight:700;color:var(--acid);}
+  .drop .clock div{text-align:center;}
+  .drop .clock small{display:block;font-size:9px;color:var(--ink-dim);font-weight:400;letter-spacing:.06em;}
+
+  .hero-visual{position:relative;height:440px;}
+  .hcard{position:absolute;width:280px;background:var(--card);border:1px solid var(--line);padding:0;overflow:hidden;}
+  .hcard .top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;}
+  .hcard .art{height:220px;display:flex;align-items:center;justify-content:center;background:
+    repeating-linear-gradient(135deg, rgba(255,255,255,.02) 0 2px, transparent 2px 14px);}
+  .hcard .bottom{padding:14px;display:flex;justify-content:space-between;align-items:center;}
+  .hcard .bottom b{font-family:var(--mono);font-size:15px;color:var(--acid);}
+  .hcard.a{top:0;left:8%;transform:rotate(-3deg);z-index:2;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);}
+  .hcard.b{bottom:0;right:0;transform:rotate(2.5deg);z-index:1;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);}
+
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);}
+  .trust .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;padding:20px 24px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-dim);}
   .trust .item{display:flex;align-items:center;gap:8px;}
-  .trust .item .sw{width:8px;height:8px;background:var(--red);flex:none;}
+  .trust .item .sw{width:8px;height:8px;background:var(--acid);flex:none;}
 
-  /* Section headers */
-  .section{padding:88px 24px;}
-  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:24px;flex-wrap:wrap;}
-  .section-head h2{font-size:clamp(28px,3.6vw,42px);}
-  .section-head p{color:var(--ink-soft);max-width:420px;font-size:15px;}
+  .section{padding:96px 24px;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;gap:24px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(30px,3.8vw,46px);}
+  .section-head p{color:var(--ink-dim);max-width:420px;font-size:15px;}
 
-  /* Product grid */
-  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
-  .pcard{padding:20px 16px 18px;text-align:left;}
-  .pcard .icon{height:96px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
-  .pcard h3{font-size:15px;letter-spacing:0;margin-bottom:6px;}
-  .pcard .price{font-family:var(--mono);font-size:12px;color:var(--gray);}
-  .pcard .sku{font-family:var(--mono);font-size:10px;color:var(--gray);position:absolute;top:8px;right:12px;}
-
-  /* How it works */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
-  .step{padding-top:20px;border-top:2px solid var(--ink);}
-  .step .num{font-family:var(--mono);font-size:13px;color:var(--red);font-weight:700;letter-spacing:.06em;}
-  .step h3{font-size:22px;margin:10px 0 10px;text-transform:none;}
-  .step p{color:var(--ink-soft);font-size:14.5px;max-width:320px;}
-
-  /* Featured products */
   .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
-  .fcard{padding:0;overflow:hidden;}
-  .fcard .thumb{height:180px;background:var(--paper-dim);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);}
-  .fcard .body{padding:16px;}
-  .fcard h3{font-size:14.5px;letter-spacing:0;margin-bottom:6px;}
-  .fcard .row{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:12px;color:var(--gray);}
-  .fcard .row b{color:var(--ink);font-size:14px;}
+  .grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
 
-  /* Testimonial */
-  .quoteband{background:var(--ink);color:var(--paper);padding:80px 24px;}
+  .pcard{background:var(--card);border:1px solid var(--line);overflow:hidden;transition:border-color .2s, transform .2s;position:relative;}
+  .pcard:hover{border-color:var(--acid);transform:translateY(-4px);}
+  .pcard .badge{position:absolute;top:10px;left:10px;z-index:2;}
+  .pcard .art{height:190px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);}
+  .pcard .info{padding:16px;}
+  .pcard h3{font-size:14.5px;letter-spacing:0;text-transform:none;font-weight:600;margin-bottom:8px;}
+  .pcard .row{display:flex;justify-content:space-between;align-items:center;}
+  .pcard .price{font-family:var(--mono);font-size:14px;color:var(--acid);}
+  .pcard .stock{font-family:var(--mono);font-size:10px;color:var(--ink-dim);text-transform:uppercase;}
+
+  .catcard{padding:22px 18px;text-align:left;background:var(--bg-2);border:1px solid var(--line);position:relative;transition:border-color .2s;}
+  .catcard:hover{border-color:var(--pink);}
+  .catcard .icon{height:88px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;}
+  .catcard h3{font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;margin-bottom:4px;}
+  .catcard .price{font-family:var(--mono);font-size:11px;color:var(--ink-dim);}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .step{padding-top:20px;border-top:2px solid var(--acid);}
+  .step .num{font-family:var(--mono);font-size:13px;color:var(--pink);font-weight:700;letter-spacing:.06em;}
+  .step h3{font-size:22px;margin:10px 0 10px;text-transform:none;}
+  .step p{color:var(--ink-dim);font-size:14.5px;max-width:320px;}
+
+  .quoteband{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:88px 24px;}
   .quoteband .wrap{max-width:760px;text-align:center;}
-  .quoteband .stars{color:var(--yellow);font-family:var(--mono);letter-spacing:.2em;margin-bottom:22px;}
+  .quoteband .stars{color:var(--acid);font-family:var(--mono);letter-spacing:.2em;margin-bottom:22px;}
   .quoteband blockquote{font-family:var(--display);font-size:clamp(22px,3vw,32px);text-transform:none;line-height:1.35;}
-  .quoteband cite{display:block;font-family:var(--mono);font-size:12px;color:var(--gray);margin-top:22px;text-transform:uppercase;letter-spacing:.06em;font-style:normal;}
+  .quoteband cite{display:block;font-family:var(--mono);font-size:12px;color:var(--ink-dim);margin-top:22px;text-transform:uppercase;letter-spacing:.06em;font-style:normal;}
 
-  /* CTA banner */
-  .cta{padding:96px 24px;text-align:center;}
-  .cta h2{font-size:clamp(30px,4.6vw,52px);margin-bottom:24px;}
-  .cta p{color:var(--ink-soft);max-width:460px;margin:0 auto 32px;}
+  .cta{padding:100px 24px;text-align:center;position:relative;overflow:hidden;}
+  .cta::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center, rgba(198,255,61,.08), transparent 65%);pointer-events:none;}
+  .cta .wrap{position:relative;}
+  .cta h2{font-size:clamp(32px,4.8vw,54px);margin-bottom:24px;}
+  .cta p{color:var(--ink-dim);max-width:460px;margin:0 auto 32px;}
 
-  /* Footer */
-  footer{background:var(--paper-dim);border-top:1px solid var(--line);}
+  footer{background:var(--bg-2);border-top:1px solid var(--line);}
   .foot-top{padding:64px 24px 40px;}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;}
-  .foot-grid h4{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gray);margin-bottom:14px;}
+  .foot-grid h4{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-dim);margin-bottom:14px;}
   .foot-grid ul{list-style:none;}
-  .foot-grid li{margin-bottom:9px;font-size:14px;}
-  .foot-grid li a:hover{color:var(--red);}
-  .foot-brand p{color:var(--ink-soft);font-size:14px;max-width:280px;margin:14px 0 20px;}
-  .newsletter{display:flex;border:1.5px solid var(--ink);}
+  .foot-grid li{margin-bottom:9px;font-size:14px;color:var(--ink-dim);}
+  .foot-grid li a:hover{color:var(--acid);}
+  .foot-brand p{color:var(--ink-dim);font-size:14px;max-width:280px;margin:14px 0 20px;}
+  .newsletter{display:flex;border:1.5px solid var(--line);}
   .newsletter input{flex:1;border:none;background:transparent;padding:12px 12px;font-family:var(--mono);font-size:13px;outline:none;color:var(--ink);}
-  .newsletter button{border:none;background:var(--ink);color:var(--paper);padding:0 18px;font-family:var(--mono);font-size:12px;text-transform:uppercase;cursor:pointer;letter-spacing:.04em;}
-  .newsletter button:hover{background:var(--red);}
-  .nl-msg{font-family:var(--mono);font-size:11px;color:var(--red);margin-top:8px;min-height:14px;}
+  .newsletter button{border:none;background:var(--acid);color:#0B0B0E;padding:0 18px;font-family:var(--mono);font-size:12px;text-transform:uppercase;cursor:pointer;letter-spacing:.04em;font-weight:700;}
+  .nl-msg{font-family:var(--mono);font-size:11px;color:var(--acid);margin-top:8px;min-height:14px;}
   .foot-bottom{border-top:1px solid var(--line);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
-  .foot-bottom .legal{font-family:var(--mono);font-size:11px;color:var(--gray);display:flex;gap:18px;flex-wrap:wrap;}
-  .foot-bottom .legal a:hover{color:var(--red);}
-  .pay-icons{font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.06em;}
+  .foot-bottom .legal{font-family:var(--mono);font-size:11px;color:var(--ink-dim);display:flex;gap:18px;flex-wrap:wrap;}
+  .foot-bottom .legal a:hover{color:var(--acid);}
+  .pay-icons{font-family:var(--mono);font-size:11px;color:var(--ink-dim);letter-spacing:.06em;}
+
+  .themenote{background:var(--bg-2);border:1px dashed var(--line);color:var(--ink-dim);font-family:var(--mono);font-size:11.5px;padding:12px 16px;margin:0 24px 0;text-align:center;}
 
   @media (max-width: 900px){
     nav{display:none;}
@@ -184,26 +178,25 @@
   @media (max-width:520px){
     .grid5{grid-template-columns:1fr 1fr;}
     .foot-grid{grid-template-columns:1fr;}
-    .proof-card{width:78%;}
+    .hcard{width:80%;}
     .hero-visual{height:300px;}
+    .drop .clock{font-size:16px;}
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
-    .btn,.pcard,.fcard{transition:none;}
+    .marquee-track{animation:none;}
+    .btn,.pcard,.catcard{transition:none;}
   }
 </style>
 </head>
 <body>
 
-<div class="announce">
-  <div class="wrap">
-    <span>Gedruckt in Deutschland</span>
-    <span class="dot">•</span>
-    <span>Versand innerhalb von 24h</span>
-    <span class="dot">•</span>
-    <span>DSGVO-konform</span>
-    <span class="dot">•</span>
-    <span>Kein Mindestbestellwert</span>
+<div class="themenote">Demo-Vorschau im Stil des Shopify-Themes „Dawn" / „Sense" — Streetwear- & Neon-Ausrichtung. Kein echter Shopify-Store.</div>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>★ NEUER DROP JEDEN FREITAG ★ GEDRUCKT IN DEUTSCHLAND ★ VERSAND IN 24H ★ LIMITIERTE STÜCKZAHL ★</span>
+    <span>★ NEUER DROP JEDEN FREITAG ★ GEDRUCKT IN DEUTSCHLAND ★ VERSAND IN 24H ★ LIMITIERTE STÜCKZAHL ★</span>
   </div>
 </div>
 
@@ -212,54 +205,61 @@
     <a href="#top" class="logo"><span class="mark"></span>Druckwerk</a>
     <nav>
       <ul>
-        <li><a href="#produkte">Produkte</a></li>
-        <li><a href="#ablauf">So funktioniert's</a></li>
-        <li><a href="#sortiment">Sortiment</a></li>
+        <li><a href="#drop">Drop</a></li>
+        <li><a href="#produkte">Shop</a></li>
+        <li><a href="#ablauf">Ablauf</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
     </nav>
     <div class="navactions">
-      <a href="#produkte" class="btn btn-primary" style="padding:10px 18px;">Shop öffnen</a>
+      <a href="#produkte" class="btn btn-primary" style="padding:10px 20px;">Shop öffnen</a>
       <button class="burger" id="burgerBtn" aria-label="Menü öffnen">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
-  <div class="colorbar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
 </header>
 
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Print-on-Demand · Made in Germany</div>
-      <h1>Dein Design.<br>Unsere Presse.<br><em>Bereit in 24&nbsp;Std.</em></h1>
-      <p>Lade dein Motiv hoch, wir drucken es erst, wenn eine Bestellung eingeht — auf T-Shirts, Hoodies, Postern und mehr. Keine Lagerkosten, kein Mindestbestellwert, Versand direkt aus Deutschland.</p>
+      <div class="eyebrow">Streetwear · Print-on-Demand · Made in Germany</div>
+      <h1>Dein Design.<br>Dein <em>Drop.</em><br>Keine Kopien.</h1>
+      <p>Limitierte Streetwear-Motive, on demand gedruckt — keine Lagerware, keine Wiederholung. Wer zu spät kommt, sieht den nächsten Drop erst nächste Woche.</p>
       <div class="hero-actions">
-        <a href="#produkte" class="btn btn-primary">Design hochladen</a>
-        <a href="#sortiment" class="btn btn-outline">Produkte entdecken</a>
+        <a href="#produkte" class="btn btn-primary">Drop ansehen</a>
+        <a href="#ablauf" class="btn btn-outline">Design hochladen</a>
+      </div>
+      <div class="drop">
+        <span class="label">Nächster Drop in</span>
+        <div class="clock" id="countdown">
+          <div><span id="cd-d">00</span><small>Tage</small></div>
+          <div><span id="cd-h">00</span><small>Std</small></div>
+          <div><span id="cd-m">00</span><small>Min</small></div>
+          <div><span id="cd-s">00</span><small>Sek</small></div>
+        </div>
       </div>
     </div>
     <div class="hero-visual">
-      <div class="proof-card proof a">
-        <div class="tick-br"></div><div class="tick-bl"></div>
-        <div class="label"><span>Proof — 01</span><span>100% Baumwolle</span></div>
-        <svg viewBox="0 0 200 200" width="100%" height="180">
-          <path d="M60 30 L80 30 L100 45 L120 30 L140 30 L160 55 L145 75 L140 70 L140 175 L60 175 L60 70 L55 75 L40 55 Z"
-            fill="none" stroke="#1A1A1E" stroke-width="3"/>
-          <circle cx="100" cy="110" r="26" fill="none" stroke="#D62828" stroke-width="3"/>
-          <line x1="82" y1="92" x2="118" y2="128" stroke="#D62828" stroke-width="3"/>
-          <line x1="118" y1="92" x2="82" y2="128" stroke="#D62828" stroke-width="3"/>
-        </svg>
-        <div class="colorbar" style="margin-top:10px;"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+      <div class="hcard a">
+        <div class="top"><span>Drop 014</span><span class="tag tag-acid">Limited</span></div>
+        <div class="art">
+          <svg viewBox="0 0 200 200" width="160" height="160">
+            <path d="M60 30 L80 30 L100 45 L120 30 L140 30 L160 55 L145 75 L140 70 L140 175 L60 175 L60 70 L55 75 L40 55 Z"
+              fill="none" stroke="#C6FF3D" stroke-width="3"/>
+            <circle cx="100" cy="115" r="24" fill="none" stroke="#FF3DAE" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="bottom"><span style="font-family:var(--mono);font-size:11px;color:var(--ink-dim);">Oversized Tee</span><b>€29,90</b></div>
       </div>
-      <div class="proof-card proof b">
-        <div class="tick-br"></div><div class="tick-bl"></div>
-        <div class="label"><span>Proof — 02</span><span>Keramik, 330ml</span></div>
-        <svg viewBox="0 0 200 160" width="100%" height="150">
-          <rect x="55" y="30" width="90" height="95" rx="6" fill="none" stroke="#1A1A1E" stroke-width="3"/>
-          <path d="M145 50 h20 a18 18 0 0 1 0 55 h-20" fill="none" stroke="#1A1A1E" stroke-width="3"/>
-          <rect x="70" y="55" width="60" height="40" fill="none" stroke="#D62828" stroke-width="2.5"/>
-        </svg>
+      <div class="hcard b">
+        <div class="top"><span>Drop 013</span><span class="tag tag-pink">Sold Out</span></div>
+        <div class="art">
+          <svg viewBox="0 0 200 200" width="150" height="150">
+            <path d="M28 12 L40 12 L50 20 L60 12 L72 12 L86 30 L76 42 L72 38 L72 90 L28 90 L28 38 L24 42 L14 30 Z" fill="none" stroke="#3DE8FF" stroke-width="3" transform="translate(50,25) scale(1.6)"/>
+          </svg>
+        </div>
+        <div class="bottom"><span style="font-family:var(--mono);font-size:11px;color:var(--ink-dim);">Cropped Hoodie</span><b>€44,90</b></div>
       </div>
     </div>
   </div>
@@ -269,122 +269,111 @@
   <div class="wrap">
     <div class="item"><span class="sw"></span>Gedruckt & versendet in Deutschland</div>
     <div class="item"><span class="sw"></span>DSGVO-konformer Checkout</div>
-    <div class="item"><span class="sw"></span>Kein Mindestbestellwert</div>
+    <div class="item"><span class="sw"></span>Limitierte Auflage pro Drop</div>
     <div class="item"><span class="sw"></span>Klarna · PayPal · SEPA-Lastschrift</div>
   </div>
 </div>
 
-<section class="section" id="produkte">
+<section class="section" id="drop">
   <div class="wrap">
     <div class="section-head">
-      <h2>Produkte</h2>
-      <p>Jedes Motiv wird erst gedruckt, wenn eine Bestellung eingeht — Fertigung on demand, direkt bei uns im Haus.</p>
+      <h2>Aktueller Drop</h2>
+      <p>Drop 014 — 6 Motive, jedes limitiert. Sobald ausverkauft, kommt es nicht zurück.</p>
     </div>
-    <div class="grid5">
-      <div class="pcard proof" style="position:relative;">
-        <div class="sku">DW-TS</div>
-        <div class="icon">
-          <svg viewBox="0 0 100 100" width="70" height="70"><path d="M30 15 L40 15 L50 22 L60 15 L70 15 L80 27 L72 37 L70 34 L70 88 L30 88 L30 34 L28 37 L20 27 Z" fill="none" stroke="#1A1A1E" stroke-width="3"/></svg>
+    <div class="grid4">
+      <div class="pcard">
+        <span class="badge tag tag-acid">Neu</span>
+        <div class="art"><svg viewBox="0 0 80 80" width="64" height="64"><rect x="15" y="15" width="50" height="50" fill="none" stroke="#C6FF3D" stroke-width="3"/><line x1="15" y1="15" x2="65" y2="65" stroke="#F3F3EF" stroke-width="2"/></svg></div>
+        <div class="info">
+          <h3>Grid Runner — Oversized Tee</h3>
+          <div class="row"><span class="price">€29,90</span><span class="stock">12 übrig</span></div>
         </div>
-        <h3>T-Shirts</h3>
-        <div class="price">ab €19,90</div>
       </div>
-      <div class="pcard proof" style="position:relative;">
-        <div class="sku">DW-HD</div>
-        <div class="icon">
-          <svg viewBox="0 0 100 100" width="72" height="72"><path d="M28 12 L40 12 L50 20 L60 12 L72 12 L86 30 L76 42 L72 38 L72 90 L28 90 L28 38 L24 42 L14 30 Z" fill="none" stroke="#1A1A1E" stroke-width="3"/><path d="M40 12 q10 14 20 0" fill="none" stroke="#D62828" stroke-width="2.5"/></svg>
+      <div class="pcard">
+        <span class="badge tag tag-pink">Fast weg</span>
+        <div class="art"><svg viewBox="0 0 80 80" width="64" height="64"><circle cx="40" cy="40" r="24" fill="none" stroke="#FF3DAE" stroke-width="3"/><circle cx="40" cy="40" r="10" fill="#3DE8FF"/></svg></div>
+        <div class="info">
+          <h3>Nightglow — Cropped Hoodie</h3>
+          <div class="row"><span class="price">€44,90</span><span class="stock">3 übrig</span></div>
         </div>
-        <h3>Hoodies</h3>
-        <div class="price">ab €34,90</div>
       </div>
-      <div class="pcard proof" style="position:relative;">
-        <div class="sku">DW-TA</div>
-        <div class="icon">
-          <svg viewBox="0 0 100 100" width="70" height="70"><rect x="28" y="22" width="44" height="52" rx="4" fill="none" stroke="#1A1A1E" stroke-width="3"/><path d="M72 32 h14 a12 12 0 0 1 0 32 h-14" fill="none" stroke="#1A1A1E" stroke-width="3"/></svg>
+      <div class="pcard">
+        <span class="badge tag tag-acid">Neu</span>
+        <div class="art"><svg viewBox="0 0 80 80" width="64" height="64"><rect x="18" y="20" width="44" height="40" rx="4" fill="none" stroke="#3DE8FF" stroke-width="3"/><line x1="24" y1="34" x2="56" y2="34" stroke="#C6FF3D" stroke-width="2.5"/></svg></div>
+        <div class="info">
+          <h3>Static Cap — Snapback</h3>
+          <div class="row"><span class="price">€24,90</span><span class="stock">28 übrig</span></div>
         </div>
-        <h3>Tassen</h3>
-        <div class="price">ab €14,90</div>
       </div>
-      <div class="pcard proof" style="position:relative;">
-        <div class="sku">DW-PO</div>
-        <div class="icon">
-          <svg viewBox="0 0 100 100" width="60" height="72"><rect x="26" y="12" width="48" height="76" fill="none" stroke="#1A1A1E" stroke-width="3"/><line x1="34" y1="28" x2="66" y2="28" stroke="#D62828" stroke-width="2.5"/><line x1="34" y1="38" x2="60" y2="38" stroke="#8A8A82" stroke-width="2"/></svg>
+      <div class="pcard">
+        <span class="badge tag tag-pink">Fast weg</span>
+        <div class="art"><svg viewBox="0 0 80 80" width="50" height="60"><rect x="20" y="10" width="40" height="60" fill="none" stroke="#C6FF3D" stroke-width="3"/><line x1="26" y1="24" x2="54" y2="24" stroke="#FF3DAE" stroke-width="2"/></svg></div>
+        <div class="info">
+          <h3>Blackout — Poster A2</h3>
+          <div class="row"><span class="price">€18,90</span><span class="stock">5 übrig</span></div>
         </div>
-        <h3>Poster</h3>
-        <div class="price">ab €12,90</div>
-      </div>
-      <div class="pcard proof" style="position:relative;">
-        <div class="sku">DW-ST</div>
-        <div class="icon">
-          <svg viewBox="0 0 100 100" width="66" height="66"><circle cx="50" cy="50" r="34" fill="none" stroke="#1A1A1E" stroke-width="3" stroke-dasharray="4 3"/><circle cx="50" cy="50" r="14" fill="none" stroke="#D62828" stroke-width="2.5"/></svg>
-        </div>
-        <h3>Sticker</h3>
-        <div class="price">ab €3,90</div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="ablauf" style="background:var(--paper-dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+<section class="section" id="produkte" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
   <div class="wrap">
     <div class="section-head">
-      <h2>So funktioniert's</h2>
-      <p>Vom Motiv zum fertigen Produkt in drei Schritten — ohne Lager, ohne Vorabkosten.</p>
+      <h2>Kategorien</h2>
+      <p>Alles on demand gedruckt — kein Lager, kein Overstock.</p>
+    </div>
+    <div class="grid5">
+      <div class="catcard">
+        <div class="icon"><svg viewBox="0 0 100 100" width="60" height="60"><path d="M30 15 L40 15 L50 22 L60 15 L70 15 L80 27 L72 37 L70 34 L70 88 L30 88 L30 34 L28 37 L20 27 Z" fill="none" stroke="#C6FF3D" stroke-width="3"/></svg></div>
+        <h3>Tees</h3>
+        <div class="price">ab €24,90</div>
+      </div>
+      <div class="catcard">
+        <div class="icon"><svg viewBox="0 0 100 100" width="62" height="62"><path d="M28 12 L40 12 L50 20 L60 12 L72 12 L86 30 L76 42 L72 38 L72 90 L28 90 L28 38 L24 42 L14 30 Z" fill="none" stroke="#FF3DAE" stroke-width="3"/></svg></div>
+        <h3>Hoodies</h3>
+        <div class="price">ab €39,90</div>
+      </div>
+      <div class="catcard">
+        <div class="icon"><svg viewBox="0 0 100 100" width="58" height="58"><circle cx="50" cy="50" r="32" fill="none" stroke="#3DE8FF" stroke-width="3" stroke-dasharray="4 3"/></svg></div>
+        <h3>Caps</h3>
+        <div class="price">ab €22,90</div>
+      </div>
+      <div class="catcard">
+        <div class="icon"><svg viewBox="0 0 100 100" width="52" height="62"><rect x="26" y="10" width="48" height="76" fill="none" stroke="#C6FF3D" stroke-width="3"/></svg></div>
+        <h3>Poster</h3>
+        <div class="price">ab €14,90</div>
+      </div>
+      <div class="catcard">
+        <div class="icon"><svg viewBox="0 0 100 100" width="56" height="56"><rect x="28" y="28" width="44" height="44" fill="none" stroke="#FF3DAE" stroke-width="3" transform="rotate(15 50 50)"/></svg></div>
+        <h3>Sticker</h3>
+        <div class="price">ab €4,90</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="ablauf">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ablauf</h2>
+      <p>Vom Upload zum fertigen Drop in drei Schritten.</p>
     </div>
     <div class="steps">
       <div class="step">
         <div class="num">01 — Upload</div>
         <h3>Design hochladen</h3>
-        <p>Lade dein Motiv als PNG oder SVG hoch oder wähle ein Design aus unserer Bibliothek.</p>
+        <p>Lade dein Motiv hoch oder wähle ein Design aus einem aktuellen Drop.</p>
       </div>
       <div class="step">
         <div class="num">02 — Proof</div>
         <h3>Vorschau prüfen</h3>
-        <p>Du erhältst sofort einen digitalen Proof zur Freigabe, inklusive Druckbereich und Farbwerten.</p>
+        <p>Sofortige digitale Vorschau inklusive Druckbereich und Stückzahl-Limit.</p>
       </div>
       <div class="step">
         <div class="num">03 — Versand</div>
         <h3>Drucken & versenden</h3>
-        <p>Nach Bestelleingang drucken wir dein Motiv und verschicken es innerhalb von 24 Stunden.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="sortiment">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Beliebte Motive</h2>
-      <p>Eine Auswahl aktueller Designs aus unserem Shop.</p>
-    </div>
-    <div class="grid4">
-      <div class="fcard proof">
-        <div class="thumb"><svg viewBox="0 0 80 80" width="56" height="56"><rect x="15" y="15" width="50" height="50" fill="none" stroke="#D62828" stroke-width="3"/><line x1="15" y1="15" x2="65" y2="65" stroke="#1A1A1E" stroke-width="2"/></svg></div>
-        <div class="body">
-          <h3>Berlin Skyline — Tee</h3>
-          <div class="row"><span>T-Shirt</span><b>€21,90</b></div>
-        </div>
-      </div>
-      <div class="fcard proof">
-        <div class="thumb"><svg viewBox="0 0 80 80" width="56" height="56"><circle cx="40" cy="40" r="24" fill="none" stroke="#1A1A1E" stroke-width="3"/><circle cx="40" cy="40" r="10" fill="#D62828"/></svg></div>
-        <div class="body">
-          <h3>Minimal Kreis — Hoodie</h3>
-          <div class="row"><span>Hoodie</span><b>€36,90</b></div>
-        </div>
-      </div>
-      <div class="fcard proof">
-        <div class="thumb"><svg viewBox="0 0 80 80" width="56" height="56"><rect x="18" y="20" width="44" height="40" rx="4" fill="none" stroke="#1A1A1E" stroke-width="3"/><line x1="24" y1="34" x2="56" y2="34" stroke="#D62828" stroke-width="2.5"/></svg></div>
-        <div class="body">
-          <h3>Morgenroutine — Tasse</h3>
-          <div class="row"><span>Tasse</span><b>€15,90</b></div>
-        </div>
-      </div>
-      <div class="fcard proof">
-        <div class="thumb"><svg viewBox="0 0 80 80" width="50" height="60"><rect x="20" y="10" width="40" height="60" fill="none" stroke="#1A1A1E" stroke-width="3"/><line x1="26" y1="24" x2="54" y2="24" stroke="#D62828" stroke-width="2"/><line x1="26" y1="32" x2="48" y2="32" stroke="#8A8A82" stroke-width="1.5"/></svg></div>
-        <div class="body">
-          <h3>Retro Wave — Poster</h3>
-          <div class="row"><span>Poster A2</span><b>€16,90</b></div>
-        </div>
+        <p>Wir drucken nach Bestelleingang und verschicken innerhalb von 24 Stunden.</p>
       </div>
     </div>
   </div>
@@ -393,16 +382,16 @@
 <section class="quoteband">
   <div class="wrap">
     <div class="stars">★ ★ ★ ★ ★</div>
-    <blockquote>„Bestellt, bezahlt, zwei Tage später im Briefkasten — mit exakt dem Motiv, das ich hochgeladen hatte."</blockquote>
-    <cite>— Miriam K., Stuttgart</cite>
+    <blockquote>„Drop war in vier Stunden ausverkauft. Meine Cap kam trotzdem am nächsten Tag."</blockquote>
+    <cite>— Elyas T., Stuttgart</cite>
   </div>
 </section>
 
 <section class="cta">
   <div class="wrap">
-    <h2>Bereit für dein erstes Motiv?</h2>
-    <p>Lade dein Design hoch und sieh in Sekunden, wie es auf deinem Produkt aussieht.</p>
-    <a href="#produkte" class="btn btn-primary">Jetzt Design hochladen</a>
+    <h2>Verpass den nächsten Drop nicht.</h2>
+    <p>Melde dich an und erfahre als Erstes, wenn neue Motive live gehen.</p>
+    <a href="#produkte" class="btn btn-primary">Jetzt shoppen</a>
   </div>
 </section>
 
@@ -411,26 +400,29 @@
     <div class="foot-grid">
       <div class="foot-brand">
         <div class="logo"><span class="mark"></span>Druckwerk</div>
-        <p>Print-on-Demand aus Deutschland. Wir drucken erst, wenn du bestellst — fair, lokal und ohne Lager.</p>
+        <p>Streetwear-Drops, on demand gedruckt in Deutschland. Limitiert, lokal, ohne Lager.</p>
         <form class="newsletter" id="nlForm">
-          <input type="email" placeholder="deine@email.de" required aria-label="E-Mail für Newsletter">
-          <button type="submit">Anmelden</button>
+          <input type="email" placeholder="deine@email.de" required aria-label="E-Mail für Drop-Alerts">
+          <button type="submit">Alert an</button>
         </form>
         <div class="nl-msg" id="nlMsg"></div>
+        <div class="barcode" style="margin-top:18px;">
+          <span style="height:100%;"></span><span style="height:60%;"></span><span style="height:100%;"></span><span style="height:80%;"></span><span style="height:100%;"></span><span style="height:50%;"></span><span style="height:100%;"></span><span style="height:70%;"></span><span style="height:100%;"></span><span style="height:60%;"></span><span style="height:100%;"></span><span style="height:90%;"></span>
+        </div>
       </div>
       <div>
         <h4>Shop</h4>
         <ul>
-          <li><a href="#produkte">T-Shirts</a></li>
+          <li><a href="#produkte">Tees</a></li>
           <li><a href="#produkte">Hoodies</a></li>
-          <li><a href="#produkte">Tassen</a></li>
+          <li><a href="#produkte">Caps</a></li>
           <li><a href="#produkte">Poster</a></li>
         </ul>
       </div>
       <div>
-        <h4>Unternehmen</h4>
+        <h4>Marke</h4>
         <ul>
-          <li><a href="#ablauf">So funktioniert's</a></li>
+          <li><a href="#ablauf">Ablauf</a></li>
           <li><a href="#">Über uns</a></li>
           <li><a href="#">Versand</a></li>
           <li><a href="#">Kontakt</a></li>
@@ -447,7 +439,6 @@
       </div>
     </div>
   </div>
-  <div class="colorbar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
   <div class="foot-bottom wrap">
     <div class="legal">
       <span>© 2026 Druckwerk</span>
@@ -469,7 +460,7 @@
     navEl.style.top = '64px';
     navEl.style.left = '0';
     navEl.style.right = '0';
-    navEl.style.background = 'var(--paper)';
+    navEl.style.background = 'var(--bg)';
     navEl.style.borderBottom = '1px solid var(--line)';
     navEl.style.padding = '16px 24px';
     const ul = navEl.querySelector('ul');
@@ -479,9 +470,37 @@
   // Fake newsletter signup
   document.getElementById('nlForm').addEventListener('submit', function(e){
     e.preventDefault();
-    document.getElementById('nlMsg').textContent = 'Danke! Bitte bestätige die Anmeldung in deinem Postfach.';
+    document.getElementById('nlMsg').textContent = 'Danke! Du erfährst als Erstes vom nächsten Drop.';
     this.reset();
   });
+
+  // Countdown to next Friday 18:00
+  function nextFriday18() {
+    const now = new Date();
+    const target = new Date(now);
+    const day = now.getDay(); // 0=Sun..6=Sat, Friday=5
+    let daysUntil = (5 - day + 7) % 7;
+    target.setDate(now.getDate() + daysUntil);
+    target.setHours(18,0,0,0);
+    if (target <= now) target.setDate(target.getDate() + 7);
+    return target;
+  }
+  const dropTarget = nextFriday18();
+  function pad(n){ return String(n).padStart(2,'0'); }
+  function tick(){
+    const diff = dropTarget - new Date();
+    if (diff <= 0) { return; }
+    const d = Math.floor(diff/(1000*60*60*24));
+    const h = Math.floor((diff/(1000*60*60))%24);
+    const m = Math.floor((diff/(1000*60))%60);
+    const s = Math.floor((diff/1000)%60);
+    document.getElementById('cd-d').textContent = pad(d);
+    document.getElementById('cd-h').textContent = pad(h);
+    document.getElementById('cd-m').textContent = pad(m);
+    document.getElementById('cd-s').textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
 </script>
 
 </body>
